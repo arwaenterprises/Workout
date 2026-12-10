@@ -115,7 +115,7 @@
     } else if (name === 'start') {
       var list = buildSteps();
       title = pick.workout.title + ' - ' + data.levels[pick.level].label;
-      sub = 'About ' + minutes(list) + ' minutes, including cool-down. ' +
+      sub = 'About ' + minutes(list) + ' minutes. ' +
         setsFor(pick.workout, pick.level) + ' sets of each:';
       pick.workout.exercises.forEach(function (ex) {
         var li = document.createElement('li');

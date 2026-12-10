@@ -35,33 +35,7 @@
     }
   },
   "warmup": [],
-  "cooldown": [
-    {
-      "name": "Walk and breathe",
-      "seconds": 60,
-      "tip": "Slow your breathing. Shake out arms and legs."
-    },
-    {
-      "name": "Quad stretch, both legs",
-      "seconds": 45,
-      "tip": "Pull one heel toward your seat. Switch halfway."
-    },
-    {
-      "name": "Hamstring stretch, both legs",
-      "seconds": 45,
-      "tip": "One heel forward, hinge at the hips. Switch halfway."
-    },
-    {
-      "name": "Chest and shoulder stretch",
-      "seconds": 45,
-      "tip": "Clasp your hands behind your back and open your chest."
-    },
-    {
-      "name": "Child's pose",
-      "seconds": 45,
-      "tip": "Sit back on your heels, arms forward. Relax."
-    }
-  ],
+  "cooldown": [],
   "workouts": [
     {
       "folder": "Full Body 30 min",
