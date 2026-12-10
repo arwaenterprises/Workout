@@ -14,7 +14,7 @@ git push -q origin main main:gh-pages
 if errorlevel 1 goto failed
 echo.
 echo Done. In a few minutes the new workouts appear at:
-echo   https://arwaenterprises.github.io/Workout/
+echo   https://arwaenterprises.com/Workout/
 echo.
 pause
 exit /b 0

@@ -1,5 +1,5 @@
 YOUR WORKOUT LINK (TV and phone)
-  https://arwaenterprises.github.io/Workout/
+  https://arwaenterprises.com/Workout/
 
 REMOTE / KEYBOARD
   OK = pause or resume      Right = next      Left = previous
