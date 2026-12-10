@@ -122,6 +122,85 @@
           "perSide": true
         }
       ]
+    },
+    {
+      "folder": "Lower Body",
+      "title": "Lower Body",
+      "exercises": [
+        {
+          "file": "1.mp4",
+          "name": "Goblet Squat",
+          "tip": "Hold one dumbbell at your chest. Sit back and down, keep your chest up, then stand tall.",
+          "hold": "one dumbbell",
+          "weights": {
+            "men": {
+              "beginner": 5,
+              "intermediate": 10,
+              "advanced": 10
+            },
+            "women": {
+              "beginner": 2.5,
+              "intermediate": 5,
+              "advanced": 10
+            }
+          }
+        },
+        {
+          "file": "2.mp4",
+          "name": "Romanian Deadlift",
+          "tip": "Soft knees, flat back. Push your hips back until your hamstrings stretch, then stand up.",
+          "hold": "each hand",
+          "weights": {
+            "men": {
+              "beginner": 5,
+              "intermediate": 10,
+              "advanced": 10
+            },
+            "women": {
+              "beginner": 5,
+              "intermediate": 5,
+              "advanced": 10
+            }
+          }
+        },
+        {
+          "file": "3.mp4",
+          "name": "Bulgarian Split Squat",
+          "tip": "Back foot on a bench or sturdy chair. Lower straight down. Do one leg, then the other.",
+          "hold": "each hand",
+          "perSide": true,
+          "weights": {
+            "men": {
+              "beginner": 2.5,
+              "intermediate": 5,
+              "advanced": 10
+            },
+            "women": {
+              "beginner": 2.5,
+              "intermediate": 2.5,
+              "advanced": 5
+            }
+          }
+        },
+        {
+          "file": "4.mp4",
+          "name": "Dumbbell Sumo Squat",
+          "tip": "Feet wide, toes out. Hold one dumbbell with both hands and keep your knees over your toes.",
+          "hold": "one dumbbell",
+          "weights": {
+            "men": {
+              "beginner": 10,
+              "intermediate": 10,
+              "advanced": 10
+            },
+            "women": {
+              "beginner": 5,
+              "intermediate": 10,
+              "advanced": 10
+            }
+          }
+        }
+      ]
     }
   ]
 }
