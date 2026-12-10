@@ -25,13 +25,9 @@
     return total;
   }
 
-  // Number of sets that brings the whole session close to the level's target time.
   function setsFor(workout, levelKey) {
-    var level = data.levels[levelKey];
     if (workout.sets && workout.sets[levelKey]) return workout.sets[levelKey];
-    var available = level.targetMinutes * 60 - sum(data.warmup) - sum(data.cooldown);
-    var sets = Math.round(available / (workout.exercises.length * (level.workSeconds + level.restSeconds)));
-    return Math.max(2, Math.min(6, sets));
+    return data.levels[levelKey].sets;
   }
 
   function weightText(ex) {

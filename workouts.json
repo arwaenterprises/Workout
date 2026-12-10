@@ -5,21 +5,21 @@
       "reps": 10,
       "workSeconds": 35,
       "restSeconds": 60,
-      "targetMinutes": 33
+      "sets": 3
     },
     "intermediate": {
       "label": "Intermediate",
       "reps": 12,
       "workSeconds": 42,
       "restSeconds": 45,
-      "targetMinutes": 38
+      "sets": 3
     },
     "advanced": {
       "label": "Advanced",
       "reps": 15,
       "workSeconds": 52,
       "restSeconds": 30,
-      "targetMinutes": 37
+      "sets": 3
     }
   },
   "defaultWeights": {
