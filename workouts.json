@@ -1,0 +1,184 @@
+{
+  "levels": {
+    "beginner": {
+      "label": "Beginner",
+      "reps": 10,
+      "workSeconds": 35,
+      "restSeconds": 60,
+      "targetMinutes": 33
+    },
+    "intermediate": {
+      "label": "Intermediate",
+      "reps": 12,
+      "workSeconds": 42,
+      "restSeconds": 45,
+      "targetMinutes": 38
+    },
+    "advanced": {
+      "label": "Advanced",
+      "reps": 15,
+      "workSeconds": 52,
+      "restSeconds": 30,
+      "targetMinutes": 37
+    }
+  },
+  "defaultWeights": {
+    "men": {
+      "beginner": 5,
+      "intermediate": 5,
+      "advanced": 10
+    },
+    "women": {
+      "beginner": 2.5,
+      "intermediate": 5,
+      "advanced": 5
+    }
+  },
+  "warmup": [
+    {
+      "name": "March on the spot",
+      "seconds": 60,
+      "tip": "Lift your knees and swing your arms. Breathe easy."
+    },
+    {
+      "name": "Arm circles",
+      "seconds": 45,
+      "tip": "Small circles to big. Switch direction halfway."
+    },
+    {
+      "name": "Hip circles",
+      "seconds": 45,
+      "tip": "Hands on hips. Switch direction halfway."
+    },
+    {
+      "name": "Bodyweight squats",
+      "seconds": 45,
+      "tip": "Slow and controlled. Chest up."
+    },
+    {
+      "name": "Alternating reverse lunges",
+      "seconds": 45,
+      "tip": "Step back gently. Hold a wall if you need balance."
+    },
+    {
+      "name": "Jumping jacks or step jacks",
+      "seconds": 60,
+      "tip": "Step side to side if you prefer no jumping."
+    }
+  ],
+  "cooldown": [
+    {
+      "name": "Walk and breathe",
+      "seconds": 60,
+      "tip": "Slow your breathing. Shake out arms and legs."
+    },
+    {
+      "name": "Quad stretch, both legs",
+      "seconds": 45,
+      "tip": "Pull one heel toward your seat. Switch halfway."
+    },
+    {
+      "name": "Hamstring stretch, both legs",
+      "seconds": 45,
+      "tip": "One heel forward, hinge at the hips. Switch halfway."
+    },
+    {
+      "name": "Chest and shoulder stretch",
+      "seconds": 45,
+      "tip": "Clasp your hands behind your back and open your chest."
+    },
+    {
+      "name": "Child's pose",
+      "seconds": 45,
+      "tip": "Sit back on your heels, arms forward. Relax."
+    }
+  ],
+  "workouts": [
+    {
+      "folder": "Full Body 30 min",
+      "title": "Full Body",
+      "exercises": [
+        {
+          "file": "1.mp4",
+          "name": "Goblet Squat to Lunge",
+          "tip": "Hold one dumbbell at your chest. Squat, stand, then lunge. Keep your chest up.",
+          "hold": "one dumbbell",
+          "weights": {
+            "men": {
+              "beginner": 5,
+              "intermediate": 10,
+              "advanced": 10
+            },
+            "women": {
+              "beginner": 2.5,
+              "intermediate": 5,
+              "advanced": 10
+            }
+          }
+        },
+        {
+          "file": "3.mp4",
+          "name": "Dumbbell Deadlift",
+          "tip": "Flat back. Push your hips back, then drive through your heels to stand tall.",
+          "hold": "each hand",
+          "weights": {
+            "men": {
+              "beginner": 5,
+              "intermediate": 10,
+              "advanced": 10
+            },
+            "women": {
+              "beginner": 5,
+              "intermediate": 5,
+              "advanced": 10
+            }
+          }
+        },
+        {
+          "file": "2.mp4",
+          "name": "Kneeling Shoulder Press",
+          "tip": "Kneel tall and squeeze your glutes. Press straight up without arching your back.",
+          "hold": "each hand",
+          "weights": {
+            "men": {
+              "beginner": 5,
+              "intermediate": 5,
+              "advanced": 10
+            },
+            "women": {
+              "beginner": 2.5,
+              "intermediate": 2.5,
+              "advanced": 5
+            }
+          }
+        },
+        {
+          "file": "5.mp4",
+          "name": "Renegade Row",
+          "tip": "Plank on the dumbbells, feet wide. Row one side, then the other. Easier: knees down.",
+          "hold": "each hand",
+          "perSide": true,
+          "weights": {
+            "men": {
+              "beginner": 5,
+              "intermediate": 5,
+              "advanced": 10
+            },
+            "women": {
+              "beginner": 2.5,
+              "intermediate": 2.5,
+              "advanced": 5
+            }
+          }
+        },
+        {
+          "file": "4.mp4",
+          "name": "Plank Step-Outs",
+          "tip": "Hold a strong plank and step one foot out and back, then the other. Easier: knees down.",
+          "hold": "bodyweight",
+          "perSide": true
+        }
+      ]
+    }
+  ]
+}

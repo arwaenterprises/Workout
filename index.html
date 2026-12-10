@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Workout</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="menu" class="screen">
+  <h1 id="menuTitle">Loading...</h1>
+  <p id="menuSub"></p>
+  <div id="choices"></div>
+  <ol id="overview"></ol>
+  <button id="backBtn" class="small" hidden>&#8592; Back</button>
+</div>
+
+<div id="player" class="screen" hidden>
+  <div id="bar"><div id="barFill"></div></div>
+  <div id="stage">
+    <div id="media">
+      <video id="video" muted loop playsinline webkit-playsinline preload="auto"></video>
+      <div id="noVideo"></div>
+    </div>
+    <div id="info">
+      <div id="phase"></div>
+      <h2 id="name"></h2>
+      <div id="setLine"></div>
+      <div id="stats">
+        <div id="reps" class="stat"></div>
+        <div id="weight" class="stat"></div>
+      </div>
+      <div id="clock"></div>
+      <div id="tip"></div>
+      <div id="next"></div>
+    </div>
+  </div>
+  <div id="controls">
+    <button id="prevBtn">&#9664; Previous</button>
+    <button id="pauseBtn">Pause (OK)</button>
+    <button id="nextBtn">Next &#9654;</button>
+    <button id="musicBtn">Music: On</button>
+    <button id="exitBtn">Exit</button>
+    <span id="left"></span>
+  </div>
+</div>
+
+<audio id="music" src="music.mp3" loop preload="auto"></audio>
+<script src="player.js"></script>
+</body>
+</html>
