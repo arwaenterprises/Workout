@@ -43,6 +43,10 @@ button:focus, button:hover { outline: none; border-color: #ffd23f; background: #
 .rest #clock { color: #38bdf8; }
 #tip { font-size: 3vh; line-height: 1.35; color: #d5dbe3; }
 #next { font-size: 2.8vh; color: #ffd23f; margin-top: 1.5vh; }
+/* Resting: hide the video and centre the instructions */
+.rest #media { display: none; }
+.rest #info { align-items: center; text-align: center; }
+.rest #stats { justify-content: center; }
 #controls { flex: none; display: flex; align-items: center; padding: 1.2vh 1vw; }
 #controls button { padding: 1vh 1.5vw; margin-right: 0.8vw; }
 #left { margin-left: auto; color: #aab4c0; white-space: nowrap; }

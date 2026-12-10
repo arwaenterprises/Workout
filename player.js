@@ -42,6 +42,7 @@
 
   function repsText(ex) {
     var reps = data.levels[pick.level].reps;
+    if (ex.halfReps) return Math.ceil(reps / 2) + ' reps';
     if (ex.perSide) return Math.ceil(reps / 2) + ' reps each side';
     return reps + ' reps';
   }
@@ -114,7 +115,7 @@
     } else if (name === 'start') {
       var list = buildSteps();
       title = pick.workout.title + ' - ' + data.levels[pick.level].label;
-      sub = 'About ' + minutes(list) + ' minutes, including warm-up and cool-down. ' +
+      sub = 'About ' + minutes(list) + ' minutes, including cool-down. ' +
         setsFor(pick.workout, pick.level) + ' sets of each:';
       pick.workout.exercises.forEach(function (ex) {
         var li = document.createElement('li');
@@ -245,6 +246,8 @@
     } else {
       $('noVideo').textContent = '';
       setClip(step.ex.file);
+      // No video while resting (the CSS hides it too).
+      if (step.type === 'rest') video.pause();
       $('phase').textContent = step.type === 'work' ? 'GO!' : step.type === 'rest' ? 'REST' : 'GET READY';
       $('name').textContent = step.ex.name;
       $('setLine').textContent = (isBreak ? 'Coming up: ' : '') + 'Set ' + step.set + ' of ' + step.sets +
@@ -286,11 +289,15 @@
     else draw();
   }
 
+  function resumeVideo() {
+    if (steps[index].type !== 'rest' && video.getAttribute('data-src')) playSafe(video);
+  }
+
   function togglePause() {
     paused = !paused;
     lastTick = Date.now();
     if (paused) video.pause();
-    else if (video.getAttribute('data-src')) playSafe(video);
+    else resumeVideo();
     $('player').classList.toggle('paused', paused);
     $('pauseBtn').textContent = paused ? 'Resume (OK)' : 'Pause (OK)';
     syncMusic();
@@ -355,7 +362,7 @@
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden && !$('player').hidden) {
       keepAwake();
-      if (!paused && video.getAttribute('data-src')) playSafe(video);
+      if (!paused) resumeVideo();
     }
   });
 
