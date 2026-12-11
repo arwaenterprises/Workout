@@ -48,7 +48,7 @@
     var list = [], i, s, ex;
     // A ready-made video plays once, start to finish, with no sets or rests added.
     if (w.playOnce) {
-      return w.exercises.map(function (e) { return { type: 'video', ex: e, seconds: e.seconds || 60 }; });
+      return w.exercises.map(function (e, n) { return { type: 'video', ex: e, num: n + 1, seconds: e.holdSeconds || e.seconds || 60 }; });
     }
     for (i = 0; i < data.warmup.length; i++) {
       list.push({ type: 'warmup', item: data.warmup[i], seconds: data.warmup[i].seconds, num: i + 1, of: data.warmup.length });
@@ -66,6 +66,10 @@
       list.push({ type: 'cooldown', item: data.cooldown[i], seconds: data.cooldown[i].seconds, num: i + 1, of: data.cooldown.length });
     }
     return list;
+  }
+
+  function holdText(seconds) {
+    return seconds % 60 === 0 ? (seconds / 60) + (seconds === 60 ? ' minute' : ' minutes') : seconds + ' seconds';
   }
 
   function minutes(list) { return Math.round(sum(list) / 60); }
@@ -91,13 +95,14 @@
     $('menu').hidden = false;
     $('choices').innerHTML = '';
     $('overview').innerHTML = '';
+    $('overview').className = '';
     $('backBtn').hidden = name === 'workout' || name === 'done';
     var title = '', sub = '';
 
     if (name === 'workout') {
       title = 'Choose your workout';
       data.workouts.forEach(function (w) {
-        var detail = w.playOnce ? 'Follow-along video' : w.exercises.length + ' exercises';
+        var detail = w.playOnce ? (w.detail || 'Follow-along video') : w.exercises.length + ' exercises';
         button(w.title, detail, function () { pick.workout = w; showMenu(w.playOnce ? 'start' : 'who'); });
       });
     } else if (name === 'who') {
@@ -115,15 +120,17 @@
       });
     } else if (name === 'start' && pick.workout.playOnce) {
       title = pick.workout.title;
-      sub = 'About ' + minutes(buildSteps()) + ' minutes. Just follow the video.';
+      sub = 'About ' + minutes(buildSteps()) + ' minutes. ' + (pick.workout.intro || 'Just follow the video.');
       pick.workout.exercises.forEach(function (ex) {
-        (ex.segments || []).forEach(function (s) {
-          if (s.rest) return;
+        var items = ex.segments ? ex.segments.filter(function (s) { return !s.rest && !s.intro; }) : [ex];
+        items.forEach(function (s) {
           var li = document.createElement('li');
-          li.textContent = s.name;
+          li.textContent = s.name + (s.holdSeconds ? ': hold ' + holdText(s.holdSeconds) : '');
           $('overview').appendChild(li);
         });
       });
+      // Long lists (such as 16 stretches) go in two columns so they fit on the TV.
+      $('overview').className = $('overview').children.length > 8 ? 'two' : '';
       button('Start workout', '', startWorkout);
     } else if (name === 'start') {
       var list = buildSteps();
@@ -173,8 +180,13 @@
     if (p && p['catch']) p['catch'](function () {});
   }
 
+  function videoHasSound() {
+    var step = steps[index];
+    return !!(step && step.type === 'video' && step.ex.audio);
+  }
+
   function syncMusic() {
-    if (musicOn && !paused && !$('player').hidden) playSafe(music);
+    if (musicOn && !paused && !$('player').hidden && !videoHasSound()) playSafe(music);
     else music.pause();
     $('musicBtn').textContent = 'Music: ' + (musicOn ? 'On' : 'Off');
   }
@@ -212,19 +224,19 @@
     if (wakeLock) { wakeLock.release()['catch'](function () {}); wakeLock = null; }
   }
 
-  function setClip(file) {
+  function setClip(file, sound) {
     var src = file ? url(pick.workout, file) : '';
     if (video.getAttribute('data-src') !== src) {
       video.setAttribute('data-src', src);
       if (src) {
         video.src = src;
-        video.muted = true;
       } else {
         video.pause();
         video.removeAttribute('src');
         video.load();
       }
     }
+    video.muted = !sound;
     if (src && !paused) playSafe(video);
   }
 
@@ -249,7 +261,7 @@
 
   function moveCount(list, upTo) {
     var i, n = 0;
-    for (i = 0; i <= upTo; i++) if (!list[i].rest) n++;
+    for (i = 0; i <= upTo; i++) if (!list[i].rest && !list[i].intro) n++;
     return n;
   }
 
@@ -265,15 +277,15 @@
       segment = at;
       lastBeep = null;
       $('player').className = 'screen video guided' + (now.rest ? ' resting' : '') + (paused ? ' paused' : '');
-      $('phase').textContent = now.rest ? 'REST' : 'GO!';
+      $('phase').textContent = now.rest ? 'REST' : now.intro ? 'GET READY' : 'GO!';
       $('name').textContent = now.rest ? 'Rest' : now.name;
-      $('setLine').textContent = now.rest ? 'Coming up: ' + after.name :
-        'Round ' + moveCount(list, at) + ' of ' + moveCount(list, list.length - 1);
+      $('setLine').textContent = now.rest ? 'Coming up: ' + after.name : now.intro ? 'Follow along' :
+        (steps[index].ex.unit || 'Round') + ' ' + moveCount(list, at) + ' of ' + moveCount(list, list.length - 1);
       $('reps').textContent = '';
       $('weight').textContent = '';
-      $('tip').textContent = now.rest ? 'Catch your breath.' : now.tip;
-      $('next').textContent = now.rest ? '' : !after ? 'Last round!' :
-        'Next: rest, then ' + (list[at + 2] ? list[at + 2].name : 'finish');
+      $('tip').textContent = now.rest ? 'Catch your breath.' : now.tip || '';
+      $('next').textContent = now.rest ? '' : !after ? 'Last one!' :
+        after.rest ? 'Next: rest, then ' + (list[at + 2] ? list[at + 2].name : 'finish') : 'Next: ' + after.name;
       beep(now.rest ? 660 : 1320, 0.5);
     } else if (!paused && left <= 3 && left >= 1 && left !== lastBeep) {
       lastBeep = left;
@@ -311,14 +323,23 @@
     var isTimed = step.type === 'warmup' || step.type === 'cooldown';
     var isBreak = step.type === 'rest' || step.type === 'ready';
     var isVideo = step.type === 'video';
-    $('player').className = 'screen ' + (isBreak ? step.type : isVideo ? 'video' : 'work') + (paused ? ' paused' : '');
+    $('player').className = 'screen ' + (isBreak ? step.type : isVideo ? 'video guided' : 'work') + (paused ? ' paused' : '');
     video.loop = !isVideo;
 
     if (isVideo) {
       $('noVideo').textContent = '';
-      setClip(step.ex.file);
+      setClip(step.ex.file, step.ex.audio);
       if (video.readyState) video.currentTime = 0;
       segment = -1;
+      if (!step.ex.segments) {
+        $('phase').textContent = step.ex.holdSeconds ? 'HOLD' : 'GO!';
+        $('name').textContent = step.ex.name;
+        $('setLine').textContent = (pick.workout.unit || 'Move') + ' ' + step.num + ' of ' + steps.length;
+        $('reps').textContent = step.ex.holdSeconds ? 'Hold ' + holdText(step.ex.holdSeconds) : 'Once, slowly';
+        $('weight').textContent = '';
+        $('tip').textContent = step.ex.tip || '';
+        $('next').textContent = steps[index + 1] ? 'Next: ' + steps[index + 1].ex.name : 'Last one!';
+      }
     } else if (isTimed) {
       setClip(null);
       $('noVideo').textContent = step.item.name;
@@ -343,8 +364,9 @@
       $('tip').textContent = step.ex.tip || '';
       $('next').textContent = step.type === 'work' ? 'Finished your reps early? Press Next.' : 'Pick up your weight and get into position.';
     }
-    if (!(isVideo && step.ex.segments)) beep(step.type === 'work' ? 1320 : 660, 0.5);
+    if (!(isVideo && step.ex.segments)) beep(step.type === 'work' || isVideo ? 1320 : 660, 0.5);
     draw();
+    syncMusic();
   }
 
   function clockText(seconds) {
@@ -368,21 +390,35 @@
     if (paused) return;
     var step = steps[index];
     if (step.type === 'video') {
+      if (step.ex.holdSeconds) {
+        // A timed hold: the clip repeats until the time is up.
+        remaining -= passed;
+        if (video.ended) { video.currentTime = step.ex.loopFrom || 0; playSafe(video); }
+        countdownBeep();
+        if (remaining <= 0) go(index + 1);
+        else draw();
+        return;
+      }
       // Follow the video itself, so slow loading never cuts off the end.
       if (video.duration > 0 && isFinite(video.duration)) step.seconds = video.duration;
       remaining = step.seconds - video.currentTime;
+      if (!step.ex.segments) countdownBeep();
       if (video.ended) go(index + 1);
       else draw();
       return;
     }
     remaining -= passed;
+    countdownBeep();
+    if (remaining <= 0) go(index + 1);
+    else draw();
+  }
+
+  function countdownBeep() {
     var whole = Math.ceil(remaining);
     if (whole <= 3 && whole >= 1 && whole !== lastBeep) {
       lastBeep = whole;
       beep(880, 0.15);
     }
-    if (remaining <= 0) go(index + 1);
-    else draw();
   }
 
   function resumeVideo() {

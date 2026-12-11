@@ -203,6 +203,63 @@
       ]
     },
     {
+      "folder": "Mobility",
+      "title": "Mobility",
+      "exercises": [
+        {
+          "file": "1 Deep Squat.mp4",
+          "name": "Deep Squat",
+          "tip": "Sit as low as you can, feet flat and chest up. Hold the position.",
+          "hold": "bodyweight",
+          "holdSeconds": 120,
+          "seconds": 15.8
+        },
+        {
+          "file": "2 Get Off The Floor.mp4",
+          "name": "Get Off The Floor (No Hands)",
+          "tip": "Sit on the floor, then stand up without using your hands. Move slowly.",
+          "hold": "bodyweight",
+          "seconds": 8.2
+        },
+        {
+          "file": "3 Fists To Floor.mp4",
+          "name": "Fists To Floor",
+          "tip": "Stand tall, bend forward with straight legs and touch your fists to the floor.",
+          "hold": "bodyweight",
+          "seconds": 9.3
+        },
+        {
+          "file": "4 Heel Sit.mp4",
+          "name": "Heel Sit",
+          "tip": "Kneel and sit back onto your heels, hands on your thighs. Hold the position.",
+          "hold": "bodyweight",
+          "holdSeconds": 60,
+          "seconds": 15.7
+        },
+        {
+          "file": "5 Hang.mp4",
+          "name": "Hang",
+          "tip": "Hang from a bar with straight arms and relaxed shoulders. Hold.",
+          "hold": "bodyweight",
+          "holdSeconds": 60,
+          "loopFrom": 3.5,
+          "seconds": 23.6
+        },
+        {
+          "file": "6 Single Leg Balance.mp4",
+          "name": "Single Leg Balance",
+          "tip": "Stand on one leg and stay steady, eyes forward. Hold.",
+          "hold": "bodyweight",
+          "holdSeconds": 60,
+          "seconds": 18.6
+        }
+      ],
+      "playOnce": true,
+      "unit": "Test",
+      "detail": "6 longevity tests",
+      "intro": "Six longevity tests: hold each position for the time shown. Can you pass all 6?"
+    },
+    {
       "folder": "Post Gym Cardio",
       "title": "Post Gym Cardio",
       "exercises": [
@@ -259,6 +316,112 @@
         }
       ],
       "playOnce": true
+    },
+    {
+      "folder": "Beginners Stretching",
+      "title": "Beginner Stretching",
+      "exercises": [
+        {
+          "file": "Beginner Stretching.mp4",
+          "name": "Beginner Stretching",
+          "tip": "Follow along with the video.",
+          "hold": "bodyweight",
+          "seconds": 388.8,
+          "audio": true,
+          "unit": "Stretch",
+          "segments": [
+            {
+              "at": 0,
+              "name": "Beginner Stretching",
+              "tip": "Stand tall and get ready.",
+              "intro": true
+            },
+            {
+              "at": 7.9,
+              "name": "Pencil Stretch",
+              "tip": "Reach tall with both arms overhead and lengthen your whole body."
+            },
+            {
+              "at": 39.5,
+              "name": "Standing Toe Touch",
+              "tip": "Hinge at the hips and reach toward your toes. Keep your knees soft."
+            },
+            {
+              "at": 67.5,
+              "name": "Rotating Toe Touch",
+              "tip": "From the fold, reach one arm up and rotate. Switch sides."
+            },
+            {
+              "at": 95.8,
+              "name": "Quad Stretch",
+              "tip": "Pull your heel toward your glute, knees together. Switch legs."
+            },
+            {
+              "at": 111.5,
+              "name": "Twisting Quad Stretch",
+              "tip": "Stay tall and rotate gently. Switch legs."
+            },
+            {
+              "at": 123.5,
+              "name": "Warrior III",
+              "tip": "Hinge forward on one leg with the other leg straight back. Switch legs."
+            },
+            {
+              "at": 179.8,
+              "name": "Wide Leg Toe Touch",
+              "tip": "Feet wide, fold forward and reach for your toes."
+            },
+            {
+              "at": 187.8,
+              "name": "Rotating Wide Leg",
+              "tip": "From the wide fold, reach one arm up and rotate. Switch sides."
+            },
+            {
+              "at": 203.5,
+              "name": "Side Lunge",
+              "tip": "Sit into one hip with the other leg straight. Switch sides."
+            },
+            {
+              "at": 239.5,
+              "name": "Cat Cow",
+              "tip": "On hands and knees, round your back, then arch it. Move with your breath."
+            },
+            {
+              "at": 266.5,
+              "name": "Pigeon Pose",
+              "tip": "Front shin across your body, back leg long. Fold forward gently. Switch sides."
+            },
+            {
+              "at": 299.8,
+              "name": "Butterfly Stretch",
+              "tip": "Soles of your feet together. Let your knees drop and lean forward."
+            },
+            {
+              "at": 327.8,
+              "name": "Seated Toe Touch",
+              "tip": "Legs straight in front of you. Reach for your toes."
+            },
+            {
+              "at": 339.8,
+              "name": "Pretzel Stretch",
+              "tip": "Sit tall, cross one leg over and rotate toward it. Switch sides."
+            },
+            {
+              "at": 366,
+              "name": "Downward Dog",
+              "tip": "Hips high, pressing your heels toward the floor."
+            },
+            {
+              "at": 375.8,
+              "name": "Upward Dog",
+              "tip": "Press through your hands, lift your chest and open the front of your body."
+            }
+          ]
+        }
+      ],
+      "playOnce": true,
+      "detail": "16 stretches",
+      "intro": "Sixteen stretches, all in one video with sound. Follow along."
     }
   ]
 }
