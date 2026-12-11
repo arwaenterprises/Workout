@@ -201,6 +201,20 @@
           }
         }
       ]
+    },
+    {
+      "folder": "Post Gym Cardio",
+      "title": "Post Gym Cardio",
+      "exercises": [
+        {
+          "file": "WhatsApp Video 2026-12-11 at 2.38.26 PM.mp4",
+          "name": "Post Gym Cardio",
+          "tip": "Follow along with the video.",
+          "hold": "bodyweight",
+          "seconds": 133
+        }
+      ],
+      "playOnce": true
     }
   ]
 }
