@@ -12,8 +12,8 @@ button:focus, button:hover { outline: none; border-color: #ffd23f; background: #
 #menu { min-height: calc(100vh - 4vh); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4vh 4vw; text-align: center; }
 #menuTitle { font-size: 7vh; margin-bottom: 1vh; }
 #menuSub { font-size: 2.8vh; color: #aab4c0; margin-bottom: 4vh; }
-#choices { display: flex; flex-wrap: wrap; justify-content: center; max-width: 90vw; }
-#choices button { min-width: 24vw; margin: 1.2vh; padding: 4vh 2vw; font-size: 4vh; font-weight: bold; }
+#choices { display: flex; flex-wrap: wrap; justify-content: center; max-width: 96vw; }
+#choices button { min-width: 21vw; margin: 1vh 0.8vw; padding: 3vh 1.2vw; font-size: 3.3vh; font-weight: bold; }
 #choices button span { display: block; font-size: 2.3vh; font-weight: normal; color: #aab4c0; margin-top: 1.2vh; }
 #overview { text-align: left; margin: 0 0 3vh; font-size: 2.8vh; line-height: 1.7; }
 #overview:empty { display: none; }
@@ -65,7 +65,7 @@ button:focus, button:hover { outline: none; border-color: #ffd23f; background: #
 /* Line icons */
 .icoWrap { display: block; }
 .ico { width: 1em; height: 1em; display: inline-block; vertical-align: middle; }
-#choices button .ico { display: block; margin: 0 auto 1.2vh; font-size: 9vh; color: #ffd23f; }
+#choices button .ico { display: block; margin: 0 auto 1.2vh; font-size: 8vh; color: #ffd23f; }
 #overview li .ico { font-size: 1.35em; margin-right: 0.45em; vertical-align: -0.25em; color: #ffd23f; }
 #head { display: flex; align-items: center; }
 #icon { font-size: 8vh; color: #ffd23f; margin-right: 1.5vw; display: inline-block; line-height: 0; }

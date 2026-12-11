@@ -37,7 +37,7 @@
   }
 
   function repsText(ex) {
-    var reps = data.levels[pick.level].reps;
+    var reps = ex.reps && ex.reps[pick.level] ? ex.reps[pick.level] : data.levels[pick.level].reps;
     if (ex.halfReps) return Math.ceil(reps / 2) + ' reps';
     if (ex.perSide) return Math.ceil(reps / 2) + ' reps each side';
     return reps + ' reps';

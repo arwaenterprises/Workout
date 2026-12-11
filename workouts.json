@@ -297,6 +297,109 @@
       "icon": "back"
     },
     {
+      "folder": "Dumbbell Chest",
+      "title": "Dumbbell Chest",
+      "exercises": [
+        {
+          "file": "1 Low-to-High Chest Fly.mp4",
+          "name": "Low-to-High Chest Fly",
+          "icon": "stretch",
+          "hold": "each hand",
+          "tip": "Start with the dumbbells low by your hips. Sweep them up and across your body to above your opposite shoulder, squeezing your chest.",
+          "reps": {
+            "beginner": 15,
+            "intermediate": 20,
+            "advanced": 20
+          },
+          "weights": {
+            "men": {
+              "beginner": 2.5,
+              "intermediate": 5,
+              "advanced": 5
+            },
+            "women": {
+              "beginner": 2.5,
+              "intermediate": 2.5,
+              "advanced": 5
+            }
+          }
+        },
+        {
+          "file": "2 Chest Press to Overhead.mp4",
+          "name": "Chest Press to Overhead",
+          "icon": "press",
+          "hold": "each hand",
+          "tip": "Hold the dumbbells together at your chest. Press them up and overhead, then bring them back to your chest.",
+          "reps": {
+            "beginner": 15,
+            "intermediate": 20,
+            "advanced": 20
+          },
+          "weights": {
+            "men": {
+              "beginner": 5,
+              "intermediate": 10,
+              "advanced": 10
+            },
+            "women": {
+              "beginner": 2.5,
+              "intermediate": 5,
+              "advanced": 5
+            }
+          }
+        },
+        {
+          "file": "3 High Cross Fly.mp4",
+          "name": "High Cross Fly",
+          "icon": "jack",
+          "hold": "each hand",
+          "tip": "Arms open wide at shoulder height. Bring the dumbbells up and across in front of your face, then open wide again.",
+          "reps": {
+            "beginner": 15,
+            "intermediate": 20,
+            "advanced": 20
+          },
+          "weights": {
+            "men": {
+              "beginner": 2.5,
+              "intermediate": 5,
+              "advanced": 5
+            },
+            "women": {
+              "beginner": 2.5,
+              "intermediate": 2.5,
+              "advanced": 5
+            }
+          }
+        },
+        {
+          "file": "4 Standing Chest Fly.mp4",
+          "name": "Standing Chest Fly",
+          "icon": "stretch",
+          "hold": "each hand",
+          "tip": "Start with the dumbbells together low in front. Raise them across your chest, open your arms wide, then lower back.",
+          "reps": {
+            "beginner": 15,
+            "intermediate": 20,
+            "advanced": 20
+          },
+          "weights": {
+            "men": {
+              "beginner": 2.5,
+              "intermediate": 5,
+              "advanced": 5
+            },
+            "women": {
+              "beginner": 2.5,
+              "intermediate": 2.5,
+              "advanced": 5
+            }
+          }
+        }
+      ],
+      "icon": "press"
+    },
+    {
       "folder": "Mobility",
       "title": "Mobility",
       "exercises": [
