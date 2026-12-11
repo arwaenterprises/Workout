@@ -59,7 +59,7 @@ button:focus, button:hover { outline: none; border-color: #ffd23f; background: #
 }
 #controls { flex: none; display: flex; align-items: center; padding: 1.2vh 1vw; }
 #controls button { padding: 1vh 1.5vw; margin-right: 0.8vw; }
-#left { margin-left: auto; color: #aab4c0; white-space: nowrap; }
+#left { position: fixed; top: 2.2vh; right: 1.5vw; z-index: 5; padding: 0.5vh 1.2vw; border-radius: 2vh; background: rgba(15, 23, 32, 0.8); color: #e6ebf0; font-size: 2.4vh; white-space: nowrap; }
 .paused #clock { opacity: 0.35; }
 
 /* Line icons */
@@ -74,7 +74,7 @@ button:focus, button:hover { outline: none; border-color: #ffd23f; background: #
 .ready #icon { color: #ffd23f; }
 
 /* Credit line at the bottom of every screen */
-#credit { height: 4vh; line-height: 4vh; text-align: center; font-size: 2vh; letter-spacing: 0.05em; color: #8a95a3; white-space: nowrap; overflow: hidden; }
+#credit { height: 4vh; line-height: 4vh; text-align: right; padding-right: 2vw; font-size: 2vh; letter-spacing: 0.05em; color: #8a95a3; white-space: nowrap; overflow: hidden; }
 
 /* Phones held upright */
 @media (orientation: portrait) {
@@ -100,5 +100,5 @@ button:focus, button:hover { outline: none; border-color: #ffd23f; background: #
   #next { font-size: 1.9vh; }
   #controls { flex-wrap: wrap; justify-content: center; padding-bottom: calc(1.2vh + env(safe-area-inset-bottom)); }
   #controls button { padding: 1.2vh 2.5vw; margin: 0.4vh 1vw; }
-  #left { width: 100%; text-align: center; margin: 0.5vh 0 0; }
+  #left { top: 1.5vh; right: 2vw; font-size: 1.8vh; padding: 0.4vh 2.5vw; }
 }
