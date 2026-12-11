@@ -8,7 +8,7 @@
   var page = 'workout';
   var steps = [], index = 0, remaining = 0, lastTick = 0, timer = null;
   var paused = false, musicOn = true, audioCtx = null, wakeLock = null;
-  var exitArmed = 0, lastBeep = null;
+  var exitArmed = 0, lastBeep = null, segment = -1;
 
   function $(id) { return document.getElementById(id); }
   var video = $('video'), music = $('music');
@@ -116,6 +116,14 @@
     } else if (name === 'start' && pick.workout.playOnce) {
       title = pick.workout.title;
       sub = 'About ' + minutes(buildSteps()) + ' minutes. Just follow the video.';
+      pick.workout.exercises.forEach(function (ex) {
+        (ex.segments || []).forEach(function (s) {
+          if (s.rest) return;
+          var li = document.createElement('li');
+          li.textContent = s.name;
+          $('overview').appendChild(li);
+        });
+      });
       button('Start workout', '', startWorkout);
     } else if (name === 'start') {
       var list = buildSteps();
@@ -226,6 +234,71 @@
     return step.ex.name + ' (set ' + step.set + ' of ' + step.sets + ')';
   }
 
+  /* ---------- follow-along video: on-screen names in step with the video ---------- */
+
+  function segmentsNow() {
+    var step = steps[index];
+    return step && step.type === 'video' ? step.ex.segments : null;
+  }
+
+  function segmentAt(list, time) {
+    var i, found = 0;
+    for (i = 0; i < list.length; i++) if (time >= list[i].at) found = i;
+    return found;
+  }
+
+  function moveCount(list, upTo) {
+    var i, n = 0;
+    for (i = 0; i <= upTo; i++) if (!list[i].rest) n++;
+    return n;
+  }
+
+  function showSegment() {
+    var list = segmentsNow();
+    if (!list) return;
+    var time = video.currentTime, at = segmentAt(list, time);
+    var now = list[at], after = list[at + 1];
+    var end = now.timerEnds || (after ? after.at : steps[index].seconds);
+    var left = Math.max(0, Math.ceil(end - time));
+
+    if (at !== segment) {
+      segment = at;
+      lastBeep = null;
+      $('player').className = 'screen video guided' + (now.rest ? ' resting' : '') + (paused ? ' paused' : '');
+      $('phase').textContent = now.rest ? 'REST' : 'GO!';
+      $('name').textContent = now.rest ? 'Rest' : now.name;
+      $('setLine').textContent = now.rest ? 'Coming up: ' + after.name :
+        'Round ' + moveCount(list, at) + ' of ' + moveCount(list, list.length - 1);
+      $('reps').textContent = '';
+      $('weight').textContent = '';
+      $('tip').textContent = now.rest ? 'Catch your breath.' : now.tip;
+      $('next').textContent = now.rest ? '' : !after ? 'Last round!' :
+        'Next: rest, then ' + (list[at + 2] ? list[at + 2].name : 'finish');
+      beep(now.rest ? 660 : 1320, 0.5);
+    } else if (!paused && left <= 3 && left >= 1 && left !== lastBeep) {
+      lastBeep = left;
+      beep(880, 0.15);
+    }
+    $('clock').textContent = clockText(left);
+  }
+
+  function seekSegment(i) {
+    var list = segmentsNow();
+    segment = -1;
+    video.currentTime = list[i].at + 0.05;
+    showSegment();
+    if (!paused) playSafe(video);
+  }
+
+  function forward() {
+    var list = segmentsNow();
+    if (list) {
+      var at = segmentAt(list, video.currentTime);
+      if (at + 1 < list.length) { seekSegment(at + 1); return; }
+    }
+    go(index + 1);
+  }
+
   function go(i) {
     if (i >= steps.length) { stopWorkout(); showMenu('done'); return; }
     index = Math.max(0, i);
@@ -245,6 +318,7 @@
       $('noVideo').textContent = '';
       setClip(step.ex.file);
       if (video.readyState) video.currentTime = 0;
+      segment = -1;
     } else if (isTimed) {
       setClip(null);
       $('noVideo').textContent = step.item.name;
@@ -269,7 +343,7 @@
       $('tip').textContent = step.ex.tip || '';
       $('next').textContent = step.type === 'work' ? 'Finished your reps early? Press Next.' : 'Pick up your weight and get into position.';
     }
-    beep(step.type === 'work' ? 1320 : 660, 0.5);
+    if (!(isVideo && step.ex.segments)) beep(step.type === 'work' ? 1320 : 660, 0.5);
     draw();
   }
 
@@ -279,7 +353,8 @@
   }
 
   function draw() {
-    $('clock').textContent = clockText(remaining);
+    if (segmentsNow()) showSegment();
+    else $('clock').textContent = clockText(remaining);
     var total = sum(steps), done = 0, i;
     for (i = 0; i < index; i++) done += steps[i].seconds;
     done += steps[index].seconds - remaining;
@@ -325,6 +400,12 @@
   }
 
   function previous() {
+    var list = segmentsNow();
+    if (list) {
+      var at = segmentAt(list, video.currentTime);
+      seekSegment(video.currentTime - list[at].at > 3 ? at : Math.max(0, at - 1));
+      return;
+    }
     // Restart the current step; if it has only just begun, go back one.
     go(steps[index].seconds - remaining > 3 ? index : index - 1);
   }
@@ -349,7 +430,7 @@
   }
   control('prevBtn', previous);
   control('pauseBtn', function () { togglePause(); });
-  control('nextBtn', function () { go(index + 1); });
+  control('nextBtn', forward);
   control('musicBtn', toggleMusic);
   control('exitBtn', exit);
   $('backBtn').onclick = menuBack;
@@ -363,7 +444,7 @@
     var ok = k === 13 || k === 32;
     if (!$('player').hidden) {
       if (ok || k === 415 || k === 19 || k === 10252) togglePause();
-      else if (k === 39 || k === 417) go(index + 1);
+      else if (k === 39 || k === 417) forward();
       else if (k === 37 || k === 412) previous();
       else if (k === 38 || k === 40) toggleMusic();
       else if (back) exit();

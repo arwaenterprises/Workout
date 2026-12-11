@@ -211,7 +211,51 @@
           "name": "Post Gym Cardio",
           "tip": "Follow along with the video.",
           "hold": "bodyweight",
-          "seconds": 133
+          "seconds": 133,
+          "segments": [
+            {
+              "at": 0,
+              "name": "Jumping Jacks",
+              "tip": "Jump your feet wide as your arms go overhead."
+            },
+            {
+              "at": 20.75,
+              "rest": true
+            },
+            {
+              "at": 30.75,
+              "name": "Squat to Calf Raise",
+              "tip": "Squat low, then stand and rise onto your toes."
+            },
+            {
+              "at": 51,
+              "rest": true
+            },
+            {
+              "at": 61,
+              "name": "Wood Chops",
+              "tip": "Hands together overhead, then chop down between your legs into a squat."
+            },
+            {
+              "at": 81.25,
+              "rest": true
+            },
+            {
+              "at": 91.25,
+              "name": "Standing Knee Crunches",
+              "tip": "Hands by your head. Lift one knee at a time toward your elbow."
+            },
+            {
+              "at": 111.5,
+              "rest": true
+            },
+            {
+              "at": 121.5,
+              "name": "High Knees",
+              "tip": "Run on the spot, lifting your knees high.",
+              "timerEnds": 141.75
+            }
+          ]
         }
       ],
       "playOnce": true

@@ -47,9 +47,15 @@ button:focus, button:hover { outline: none; border-color: #ffd23f; background: #
 .rest #media { display: none; }
 .rest #info { align-items: center; text-align: center; }
 .rest #stats { justify-content: center; }
-/* Follow-along video: the whole screen is the video */
+/* Follow-along video: the whole screen is the video, unless it has named moves */
 .video #info { display: none; }
 .video #media { width: 100%; height: auto; flex: 1; }
+.video.guided #info { display: flex; }
+.video.guided #media { width: 45vw; flex: none; }
+.resting #phase, .resting #clock { color: #38bdf8; }
+@media (orientation: portrait) {
+  .video.guided #media { width: 100%; height: 48%; }
+}
 #controls { flex: none; display: flex; align-items: center; padding: 1.2vh 1vw; }
 #controls button { padding: 1vh 1.5vw; margin-right: 0.8vw; }
 #left { margin-left: auto; color: #aab4c0; white-space: nowrap; }
