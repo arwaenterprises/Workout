@@ -57,7 +57,8 @@
               "intermediate": 5,
               "advanced": 10
             }
-          }
+          },
+          "icon": "squat"
         },
         {
           "file": "3.mp4",
@@ -75,7 +76,8 @@
               "intermediate": 5,
               "advanced": 10
             }
-          }
+          },
+          "icon": "hinge"
         },
         {
           "file": "2.mp4",
@@ -93,7 +95,8 @@
               "intermediate": 2.5,
               "advanced": 5
             }
-          }
+          },
+          "icon": "press"
         },
         {
           "file": "5.mp4",
@@ -112,16 +115,19 @@
               "advanced": 5
             }
           },
-          "halfReps": true
+          "halfReps": true,
+          "icon": "plank"
         },
         {
           "file": "4.mp4",
           "name": "Plank Step-Outs",
           "tip": "Hold a strong plank and step one foot out and back, then the other. Easier: knees down.",
           "hold": "bodyweight",
-          "perSide": true
+          "perSide": true,
+          "icon": "plank"
         }
-      ]
+      ],
+      "icon": "fullbody"
     },
     {
       "folder": "Lower Body",
@@ -143,7 +149,8 @@
               "intermediate": 5,
               "advanced": 10
             }
-          }
+          },
+          "icon": "squat"
         },
         {
           "file": "2.mp4",
@@ -161,7 +168,8 @@
               "intermediate": 5,
               "advanced": 10
             }
-          }
+          },
+          "icon": "hinge"
         },
         {
           "file": "3.mp4",
@@ -180,7 +188,8 @@
               "intermediate": 2.5,
               "advanced": 5
             }
-          }
+          },
+          "icon": "lunge"
         },
         {
           "file": "4.mp4",
@@ -198,9 +207,94 @@
               "intermediate": 10,
               "advanced": 10
             }
+          },
+          "icon": "squat"
+        }
+      ],
+      "icon": "squat"
+    },
+    {
+      "folder": "Dumbbell Back",
+      "title": "Dumbbell Back",
+      "exercises": [
+        {
+          "file": "1 Wide Grip Row.mp4",
+          "name": "Wide Grip Row",
+          "icon": "row",
+          "hold": "each hand",
+          "tip": "Hinge forward with a flat back. Pull the dumbbells up toward your chest with your elbows wide, then lower slowly.",
+          "weights": {
+            "men": {
+              "beginner": 5,
+              "intermediate": 10,
+              "advanced": 10
+            },
+            "women": {
+              "beginner": 2.5,
+              "intermediate": 5,
+              "advanced": 10
+            }
+          }
+        },
+        {
+          "file": "2 Narrow Underhand Row.mp4",
+          "name": "Narrow Underhand Row",
+          "icon": "row",
+          "hold": "each hand",
+          "tip": "Palms face forward, hands close together. Pull toward your lower belly with your elbows tucked in.",
+          "weights": {
+            "men": {
+              "beginner": 5,
+              "intermediate": 10,
+              "advanced": 10
+            },
+            "women": {
+              "beginner": 2.5,
+              "intermediate": 5,
+              "advanced": 10
+            }
+          }
+        },
+        {
+          "file": "3 Narrow Overhand Row.mp4",
+          "name": "Narrow Overhand Row",
+          "icon": "row",
+          "hold": "each hand",
+          "tip": "Palms face down, hands close together. Pull toward your belly with your elbows close to your body.",
+          "weights": {
+            "men": {
+              "beginner": 5,
+              "intermediate": 10,
+              "advanced": 10
+            },
+            "women": {
+              "beginner": 2.5,
+              "intermediate": 5,
+              "advanced": 10
+            }
+          }
+        },
+        {
+          "file": "4 Reverse Fly.mp4",
+          "name": "Bent-Over Reverse Fly",
+          "icon": "hinge",
+          "hold": "each hand",
+          "tip": "Soft elbows. Raise the dumbbells out to the sides and squeeze your shoulder blades together.",
+          "weights": {
+            "men": {
+              "beginner": 2.5,
+              "intermediate": 5,
+              "advanced": 5
+            },
+            "women": {
+              "beginner": 2.5,
+              "intermediate": 2.5,
+              "advanced": 5
+            }
           }
         }
-      ]
+      ],
+      "icon": "back"
     },
     {
       "folder": "Mobility",
@@ -212,21 +306,24 @@
           "tip": "Sit as low as you can, feet flat and chest up. Hold the position.",
           "hold": "bodyweight",
           "holdSeconds": 120,
-          "seconds": 15.8
+          "seconds": 15.8,
+          "icon": "squat"
         },
         {
           "file": "2 Get Off The Floor.mp4",
           "name": "Get Off The Floor (No Hands)",
           "tip": "Sit on the floor, then stand up without using your hands. Move slowly.",
           "hold": "bodyweight",
-          "seconds": 8.2
+          "seconds": 8.2,
+          "icon": "getup"
         },
         {
           "file": "3 Fists To Floor.mp4",
           "name": "Fists To Floor",
           "tip": "Stand tall, bend forward with straight legs and touch your fists to the floor.",
           "hold": "bodyweight",
-          "seconds": 9.3
+          "seconds": 9.3,
+          "icon": "fold"
         },
         {
           "file": "4 Heel Sit.mp4",
@@ -234,7 +331,8 @@
           "tip": "Kneel and sit back onto your heels, hands on your thighs. Hold the position.",
           "hold": "bodyweight",
           "holdSeconds": 60,
-          "seconds": 15.7
+          "seconds": 15.7,
+          "icon": "kneel"
         },
         {
           "file": "5 Hang.mp4",
@@ -243,7 +341,8 @@
           "hold": "bodyweight",
           "holdSeconds": 60,
           "loopFrom": 3.5,
-          "seconds": 23.6
+          "seconds": 23.6,
+          "icon": "hang"
         },
         {
           "file": "6 Single Leg Balance.mp4",
@@ -251,13 +350,15 @@
           "tip": "Stand on one leg and stay steady, eyes forward. Hold.",
           "hold": "bodyweight",
           "holdSeconds": 60,
-          "seconds": 18.6
+          "seconds": 18.6,
+          "icon": "balance"
         }
       ],
       "playOnce": true,
       "unit": "Test",
       "detail": "6 longevity tests",
-      "intro": "Six longevity tests: hold each position for the time shown. Can you pass all 6?"
+      "intro": "Six longevity tests: hold each position for the time shown. Can you pass all 6?",
+      "icon": "mobility"
     },
     {
       "folder": "Post Gym Cardio",
@@ -273,7 +374,8 @@
             {
               "at": 0,
               "name": "Jumping Jacks",
-              "tip": "Jump your feet wide as your arms go overhead."
+              "tip": "Jump your feet wide as your arms go overhead.",
+              "icon": "jack"
             },
             {
               "at": 20.75,
@@ -282,7 +384,8 @@
             {
               "at": 30.75,
               "name": "Squat to Calf Raise",
-              "tip": "Squat low, then stand and rise onto your toes."
+              "tip": "Squat low, then stand and rise onto your toes.",
+              "icon": "squat"
             },
             {
               "at": 51,
@@ -291,7 +394,8 @@
             {
               "at": 61,
               "name": "Wood Chops",
-              "tip": "Hands together overhead, then chop down between your legs into a squat."
+              "tip": "Hands together overhead, then chop down between your legs into a squat.",
+              "icon": "squat"
             },
             {
               "at": 81.25,
@@ -300,7 +404,8 @@
             {
               "at": 91.25,
               "name": "Standing Knee Crunches",
-              "tip": "Hands by your head. Lift one knee at a time toward your elbow."
+              "tip": "Hands by your head. Lift one knee at a time toward your elbow.",
+              "icon": "knee"
             },
             {
               "at": 111.5,
@@ -310,12 +415,15 @@
               "at": 121.5,
               "name": "High Knees",
               "tip": "Run on the spot, lifting your knees high.",
-              "timerEnds": 141.75
+              "timerEnds": 141.75,
+              "icon": "knee"
             }
-          ]
+          ],
+          "icon": "heart"
         }
       ],
-      "playOnce": true
+      "playOnce": true,
+      "icon": "heart"
     },
     {
       "folder": "Beginners Stretching",
@@ -334,94 +442,113 @@
               "at": 0,
               "name": "Beginner Stretching",
               "tip": "Stand tall and get ready.",
-              "intro": true
+              "intro": true,
+              "icon": "stretch"
             },
             {
               "at": 7.9,
               "name": "Pencil Stretch",
-              "tip": "Reach tall with both arms overhead and lengthen your whole body."
+              "tip": "Reach tall with both arms overhead and lengthen your whole body.",
+              "icon": "stretch"
             },
             {
               "at": 39.5,
               "name": "Standing Toe Touch",
-              "tip": "Hinge at the hips and reach toward your toes. Keep your knees soft."
+              "tip": "Hinge at the hips and reach toward your toes. Keep your knees soft.",
+              "icon": "fold"
             },
             {
               "at": 67.5,
               "name": "Rotating Toe Touch",
-              "tip": "From the fold, reach one arm up and rotate. Switch sides."
+              "tip": "From the fold, reach one arm up and rotate. Switch sides.",
+              "icon": "fold"
             },
             {
               "at": 95.8,
               "name": "Quad Stretch",
-              "tip": "Pull your heel toward your glute, knees together. Switch legs."
+              "tip": "Pull your heel toward your glute, knees together. Switch legs.",
+              "icon": "balance"
             },
             {
               "at": 111.5,
               "name": "Twisting Quad Stretch",
-              "tip": "Stay tall and rotate gently. Switch legs."
+              "tip": "Stay tall and rotate gently. Switch legs.",
+              "icon": "balance"
             },
             {
               "at": 123.5,
               "name": "Warrior III",
-              "tip": "Hinge forward on one leg with the other leg straight back. Switch legs."
+              "tip": "Hinge forward on one leg with the other leg straight back. Switch legs.",
+              "icon": "hinge"
             },
             {
               "at": 179.8,
               "name": "Wide Leg Toe Touch",
-              "tip": "Feet wide, fold forward and reach for your toes."
+              "tip": "Feet wide, fold forward and reach for your toes.",
+              "icon": "fold"
             },
             {
               "at": 187.8,
               "name": "Rotating Wide Leg",
-              "tip": "From the wide fold, reach one arm up and rotate. Switch sides."
+              "tip": "From the wide fold, reach one arm up and rotate. Switch sides.",
+              "icon": "fold"
             },
             {
               "at": 203.5,
               "name": "Side Lunge",
-              "tip": "Sit into one hip with the other leg straight. Switch sides."
+              "tip": "Sit into one hip with the other leg straight. Switch sides.",
+              "icon": "lunge"
             },
             {
               "at": 239.5,
               "name": "Cat Cow",
-              "tip": "On hands and knees, round your back, then arch it. Move with your breath."
+              "tip": "On hands and knees, round your back, then arch it. Move with your breath.",
+              "icon": "plank"
             },
             {
               "at": 266.5,
               "name": "Pigeon Pose",
-              "tip": "Front shin across your body, back leg long. Fold forward gently. Switch sides."
+              "tip": "Front shin across your body, back leg long. Fold forward gently. Switch sides.",
+              "icon": "kneel"
             },
             {
               "at": 299.8,
               "name": "Butterfly Stretch",
-              "tip": "Soles of your feet together. Let your knees drop and lean forward."
+              "tip": "Soles of your feet together. Let your knees drop and lean forward.",
+              "icon": "kneel"
             },
             {
               "at": 327.8,
               "name": "Seated Toe Touch",
-              "tip": "Legs straight in front of you. Reach for your toes."
+              "tip": "Legs straight in front of you. Reach for your toes.",
+              "icon": "stretch"
             },
             {
               "at": 339.8,
               "name": "Pretzel Stretch",
-              "tip": "Sit tall, cross one leg over and rotate toward it. Switch sides."
+              "tip": "Sit tall, cross one leg over and rotate toward it. Switch sides.",
+              "icon": "stretch"
             },
             {
               "at": 366,
               "name": "Downward Dog",
-              "tip": "Hips high, pressing your heels toward the floor."
+              "tip": "Hips high, pressing your heels toward the floor.",
+              "icon": "fold"
             },
             {
               "at": 375.8,
               "name": "Upward Dog",
-              "tip": "Press through your hands, lift your chest and open the front of your body."
+              "tip": "Press through your hands, lift your chest and open the front of your body.",
+              "icon": "plank"
             }
-          ]
+          ],
+          "icon": "stretch"
         }
       ],
       "playOnce": true,
       "detail": "16 stretches",
-      "intro": "Sixteen stretches, all in one video with sound. Follow along."
+      "intro": "Sixteen stretches, all in one video with sound. Follow along.",
+      "icon": "stretch"
     }
   ]
 }

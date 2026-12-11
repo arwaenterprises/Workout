@@ -68,6 +68,17 @@
     return list;
   }
 
+  function listItem(text, iconName) {
+    var li = document.createElement('li');
+    var holder = document.createElement('span');
+    holder.innerHTML = window.icon(iconName || 'dumbbell');
+    li.appendChild(holder);
+    li.appendChild(document.createTextNode(text));
+    $('overview').appendChild(li);
+  }
+
+  function setIcon(name) { $('icon').innerHTML = name ? window.icon(name) : ''; }
+
   function holdText(seconds) {
     return seconds % 60 === 0 ? (seconds / 60) + (seconds === 60 ? ' minute' : ' minutes') : seconds + ' seconds';
   }
@@ -76,8 +87,14 @@
 
   /* ---------- menu ---------- */
 
-  function button(label, sub, onClick) {
+  function button(label, sub, onClick, iconName) {
     var b = document.createElement('button');
+    if (iconName) {
+      var holder = document.createElement('span');
+      holder.className = 'icoWrap';
+      holder.innerHTML = window.icon(iconName);
+      b.appendChild(holder);
+    }
     b.appendChild(document.createTextNode(label));
     if (sub) {
       var s = document.createElement('span');
@@ -103,7 +120,7 @@
       title = 'Choose your workout';
       data.workouts.forEach(function (w) {
         var detail = w.playOnce ? (w.detail || 'Follow-along video') : w.exercises.length + ' exercises';
-        button(w.title, detail, function () { pick.workout = w; showMenu(w.playOnce ? 'start' : 'who'); });
+        button(w.title, detail, function () { pick.workout = w; showMenu(w.playOnce ? 'start' : 'who'); }, w.icon);
       });
     } else if (name === 'who') {
       title = pick.workout.title;
@@ -124,9 +141,7 @@
       pick.workout.exercises.forEach(function (ex) {
         var items = ex.segments ? ex.segments.filter(function (s) { return !s.rest && !s.intro; }) : [ex];
         items.forEach(function (s) {
-          var li = document.createElement('li');
-          li.textContent = s.name + (s.holdSeconds ? ': hold ' + holdText(s.holdSeconds) : '');
-          $('overview').appendChild(li);
+          listItem(s.name + (s.holdSeconds ? ': hold ' + holdText(s.holdSeconds) : ''), s.icon || ex.icon || pick.workout.icon);
         });
       });
       // Long lists (such as 16 stretches) go in two columns so they fit on the TV.
@@ -138,9 +153,7 @@
       sub = 'About ' + minutes(list) + ' minutes. ' +
         setsFor(pick.workout, pick.level) + ' sets of each:';
       pick.workout.exercises.forEach(function (ex) {
-        var li = document.createElement('li');
-        li.textContent = ex.name + ': ' + repsText(ex) + ', ' + weightText(ex);
-        $('overview').appendChild(li);
+        listItem(ex.name + ': ' + repsText(ex) + ', ' + weightText(ex), ex.icon || pick.workout.icon);
       });
       button('Start workout', '', startWorkout);
     } else if (name === 'done') {
@@ -277,6 +290,7 @@
       segment = at;
       lastBeep = null;
       $('player').className = 'screen video guided' + (now.rest ? ' resting' : '') + (paused ? ' paused' : '');
+      setIcon(now.rest ? 'rest' : now.icon || steps[index].ex.icon || pick.workout.icon);
       $('phase').textContent = now.rest ? 'REST' : now.intro ? 'GET READY' : 'GO!';
       $('name').textContent = now.rest ? 'Rest' : now.name;
       $('setLine').textContent = now.rest ? 'Coming up: ' + after.name : now.intro ? 'Follow along' :
@@ -332,6 +346,7 @@
       if (video.readyState) video.currentTime = 0;
       segment = -1;
       if (!step.ex.segments) {
+        setIcon(step.ex.icon || pick.workout.icon);
         $('phase').textContent = step.ex.holdSeconds ? 'HOLD' : 'GO!';
         $('name').textContent = step.ex.name;
         $('setLine').textContent = (pick.workout.unit || 'Move') + ' ' + step.num + ' of ' + steps.length;
@@ -343,6 +358,7 @@
     } else if (isTimed) {
       setClip(null);
       $('noVideo').textContent = step.item.name;
+      setIcon('stretch');
       $('phase').textContent = step.type === 'warmup' ? 'WARM-UP' : 'COOL-DOWN';
       $('name').textContent = step.item.name;
       $('setLine').textContent = 'Move ' + step.num + ' of ' + step.of;
@@ -355,6 +371,7 @@
       setClip(step.ex.file);
       // No video while resting (the CSS hides it too).
       if (step.type === 'rest') video.pause();
+      setIcon(step.type === 'rest' ? 'rest' : step.ex.icon || pick.workout.icon);
       $('phase').textContent = step.type === 'work' ? 'GO!' : step.type === 'rest' ? 'REST' : 'GET READY';
       $('name').textContent = step.ex.name;
       $('setLine').textContent = (isBreak ? 'Coming up: ' : '') + 'Set ' + step.set + ' of ' + step.sets +

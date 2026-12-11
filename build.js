@@ -58,7 +58,7 @@ console.log(`Ready: ${workouts.map((w) => `${w.title} (${w.exercises.length})`).
 const crypto = require('crypto');
 const htmlPath = path.join(root, 'index.html');
 let html = fs.readFileSync(htmlPath, 'utf8');
-for (const file of ['style.css', 'player.js']) {
+for (const file of ['style.css', 'icons.js', 'player.js']) {
   const text = fs.readFileSync(path.join(root, file), 'utf8');
   const version = crypto.createHash('sha1').update(text).digest('hex').slice(0, 8);
   html = html.replace(new RegExp('"' + file.replace('.', '\\.') + '(\\?v=\\w+)?"'), `"${file}?v=${version}"`);

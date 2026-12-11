@@ -62,12 +62,25 @@ button:focus, button:hover { outline: none; border-color: #ffd23f; background: #
 #left { margin-left: auto; color: #aab4c0; white-space: nowrap; }
 .paused #clock { opacity: 0.35; }
 
+/* Line icons */
+.icoWrap { display: block; }
+.ico { width: 1em; height: 1em; display: inline-block; vertical-align: middle; }
+#choices button .ico { display: block; margin: 0 auto 1.2vh; font-size: 9vh; color: #ffd23f; }
+#overview li .ico { font-size: 1.35em; margin-right: 0.45em; vertical-align: -0.25em; color: #ffd23f; }
+#head { display: flex; align-items: center; }
+#icon { font-size: 8vh; color: #ffd23f; margin-right: 1.5vw; display: inline-block; line-height: 0; }
+#icon:empty { display: none; }
+.rest #icon, .resting #icon { color: #38bdf8; }
+.ready #icon { color: #ffd23f; }
+
 /* Credit line at the bottom of every screen */
 #credit { height: 4vh; line-height: 4vh; text-align: center; font-size: 2vh; letter-spacing: 0.05em; color: #8a95a3; white-space: nowrap; overflow: hidden; }
 
 /* Phones held upright */
 @media (orientation: portrait) {
   body { font-size: 1.8vh; }
+  #choices button .ico { font-size: 6vh; }
+  #icon { font-size: 5.5vh; margin-right: 3vw; }
   #menuTitle { font-size: 4.5vh; }
   #menuSub { font-size: 2.2vh; }
   #choices { width: 100%; }
