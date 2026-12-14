@@ -8,7 +8,7 @@
   var page = 'workout';
   var steps = [], index = 0, remaining = 0, lastTick = 0, timer = null;
   var paused = false, musicOn = true, audioCtx = null, wakeLock = null;
-  var exitArmed = 0, lastBeep = null, segment = -1;
+  var exitArmed = 0, lastBeep = null, segment = -1, pass = 1;
 
   function $(id) { return document.getElementById(id); }
   var video = $('video'), music = $('music');
@@ -48,7 +48,7 @@
     var list = [], i, s, ex;
     // A ready-made video plays once, start to finish, with no sets or rests added.
     if (w.playOnce) {
-      return w.exercises.map(function (e, n) { return { type: 'video', ex: e, num: n + 1, seconds: e.holdSeconds || e.seconds || 60 }; });
+      return w.exercises.map(function (e, n) { return { type: 'video', ex: e, num: n + 1, seconds: e.segments && e.repeat ? repeatedSeconds(e, e.seconds) : e.holdSeconds || e.seconds || 60 }; });
     }
     for (i = 0; i < data.warmup.length; i++) {
       list.push({ type: 'warmup', item: data.warmup[i], seconds: data.warmup[i].seconds, num: i + 1, of: data.warmup.length });
@@ -261,6 +261,37 @@
 
   /* ---------- follow-along video: on-screen names in step with the video ---------- */
 
+  // With "repeat": 3, every named part plays 3 times before the next one (not the intro or rests).
+  function playsOf(ex, part) { return part.rest || part.intro ? 1 : ex.repeat || 1; }
+
+  function partLength(ex, i, duration) {
+    var list = ex.segments;
+    return (list[i + 1] ? list[i + 1].at : duration) - list[i].at;
+  }
+
+  function repeatedSeconds(ex, duration) {
+    var i, total = 0;
+    for (i = 0; i < ex.segments.length; i++) total += playsOf(ex, ex.segments[i]) * partLength(ex, i, duration);
+    return total;
+  }
+
+  function clipLength() {
+    return video.duration > 0 && isFinite(video.duration) ? video.duration : steps[index].ex.seconds;
+  }
+
+  // At the end of a part, jump back to its start until it has played enough times.
+  function repeatPart() {
+    var list = segmentsNow(), ex = steps[index].ex;
+    if (!list || !ex.repeat || segment < 0 || pass >= playsOf(ex, list[segment])) return;
+    var end = list[segment + 1] ? list[segment + 1].at : clipLength();
+    if (!video.ended && video.currentTime < end - 0.25) return;
+    pass++;
+    video.currentTime = list[segment].at + 0.05;
+    playSafe(video);
+    $('reps').textContent = 'Repeat ' + pass + ' of ' + playsOf(ex, list[segment]);
+    beep(990, 0.25);
+  }
+
   function segmentsNow() {
     var step = steps[index];
     return step && step.type === 'video' ? step.ex.segments : null;
@@ -282,9 +313,11 @@
     var list = segmentsNow();
     if (!list) return;
     var time = video.currentTime, at = segmentAt(list, time);
-    var now = list[at], after = list[at + 1];
-    var end = now.timerEnds || (after ? after.at : steps[index].seconds);
-    var left = Math.max(0, Math.ceil(end - time));
+    var now = list[at], after = list[at + 1], ex = steps[index].ex;
+    var end = now.timerEnds || (after ? after.at : ex.repeat ? clipLength() : steps[index].seconds);
+    if (at !== segment) pass = 1;
+    var plays = playsOf(ex, now);
+    var left = Math.max(0, Math.ceil(end - time + (plays - pass) * (end - now.at)));
 
     if (at !== segment) {
       segment = at;
@@ -295,7 +328,7 @@
       $('name').textContent = now.rest ? 'Rest' : now.name;
       $('setLine').textContent = now.rest ? 'Coming up: ' + after.name : now.intro ? 'Follow along' :
         (steps[index].ex.unit || 'Round') + ' ' + moveCount(list, at) + ' of ' + moveCount(list, list.length - 1);
-      $('reps').textContent = '';
+      $('reps').textContent = plays > 1 ? 'Repeat ' + pass + ' of ' + plays : '';
       $('weight').textContent = '';
       $('tip').textContent = now.rest ? 'Catch your breath.' : now.tip || '';
       $('next').textContent = now.rest ? '' : !after ? 'Last one!' :
@@ -417,8 +450,17 @@
         return;
       }
       // Follow the video itself, so slow loading never cuts off the end.
-      if (video.duration > 0 && isFinite(video.duration)) step.seconds = video.duration;
-      remaining = step.seconds - video.currentTime;
+      if (step.ex.segments && step.ex.repeat) {
+        repeatPart();
+        var length = clipLength(), at = segmentAt(step.ex.segments, video.currentTime), done = 0, i;
+        for (i = 0; i < at; i++) done += playsOf(step.ex, step.ex.segments[i]) * partLength(step.ex, i, length);
+        done += (at === segment ? pass - 1 : 0) * partLength(step.ex, at, length) + video.currentTime - step.ex.segments[at].at;
+        step.seconds = repeatedSeconds(step.ex, length);
+        remaining = step.seconds - done;
+      } else {
+        if (video.duration > 0 && isFinite(video.duration)) step.seconds = video.duration;
+        remaining = step.seconds - video.currentTime;
+      }
       if (!step.ex.segments) countdownBeep();
       if (video.ended) go(index + 1);
       else draw();
@@ -456,7 +498,7 @@
     var list = segmentsNow();
     if (list) {
       var at = segmentAt(list, video.currentTime);
-      seekSegment(video.currentTime - list[at].at > 3 ? at : Math.max(0, at - 1));
+      seekSegment(video.currentTime - list[at].at > 3 || pass > 1 ? at : Math.max(0, at - 1));
       return;
     }
     // Restart the current step; if it has only just begun, go back one.

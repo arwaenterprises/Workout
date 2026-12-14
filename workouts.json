@@ -645,12 +645,13 @@
               "icon": "plank"
             }
           ],
-          "icon": "stretch"
+          "icon": "stretch",
+          "repeat": 3
         }
       ],
       "playOnce": true,
       "detail": "16 stretches",
-      "intro": "Sixteen stretches, all in one video with sound. Follow along.",
+      "intro": "Sixteen stretches, each shown 3 times. Follow along.",
       "icon": "stretch"
     }
   ]
